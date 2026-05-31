@@ -1,0 +1,298 @@
+/* LoginCom.css – Modern White & Blue Theme, Responsive, 3D Animations */
+
+/* Container to center the form – wrap your <LoginCom /> inside a div with class "login-container" */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg, #f0f9ff 0%, #e6f0fa 100%);
+    padding: 1.5rem;
+    perspective: 1000px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Form Card – 3D floating effect */
+.form {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(2px);
+    padding: 2.2rem 2rem 2.5rem;
+    width: 100%;
+    max-width: 440px;
+    /* border-radius: 2rem; */
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 8px 18px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    transform: translateZ(0) rotateX(0deg);
+    animation: floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+    0% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotateX(1deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotateX(0deg);
+    }
+}
+
+.form:hover {
+    transform: translateY(-6px) rotateX(2deg) scale(1.01);
+    box-shadow: 0 35px 55px -15px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+.form h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(135deg, #0b5ed7, #0d6efd);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.3px;
+    text-shadow: 2px 2px 10px rgba(13, 110, 253, 0.15);
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+/* Input fields – with 3D inner shadow */
+.input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    border: 1.5px solid #e2edf7;
+    background: #ffffff;
+    /* border-radius: 1.2rem; */
+    transition: all 0.25s ease;
+    outline: none;
+    color: #1e293b;
+    font-weight: 500;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+    transform: scale(1.01);
+}
+
+.input:hover:not(:focus) {
+    border-color: #9ac3f0;
+    background: #fafcff;
+}
+
+/* Error messages */
+.error {
+    color: #dc3545;
+    font-size: 0.7rem;
+    margin-top: 0.3rem;
+    display: block;
+    animation: shakeError 0.2s ease;
+}
+
+@keyframes shakeError {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    75% {
+        transform: translateX(3px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Forgot password link – positioned inline */
+.form .forgot-link {
+    text-align: right;
+    margin-bottom: 1.2rem;
+}
+
+.form .forgot-link a {
+    color: #0d6efd;
+    font-size: 0.8rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-block;
+}
+
+.form .forgot-link a:hover {
+    color: #084298;
+    transform: translateX(4px);
+}
+
+/* 3D Button */
+.btn {
+    width: 100%;
+    background: linear-gradient(145deg, #0b5ed7, #0d6efd);
+    border: none;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    /* border-radius: 1.8rem; */
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    margin-top: 0.2rem;
+    box-shadow: 0 8px 18px rgba(13, 110, 253, 0.3), 0 2px 4px rgba(0, 0, 0, 0.05);
+    transform: translateY(0);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #0a58ca, #0b5ed7);
+    box-shadow: 0 15px 25px -8px rgba(13, 110, 253, 0.5);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 5px 12px rgba(13, 110, 253, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    transform: none;
+    cursor: not-allowed;
+}
+
+/* Register link */
+.form p {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #5b6e8c;
+}
+
+.form p a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-left: 0.3rem;
+}
+
+.form p a:hover {
+    color: #084298;
+    text-decoration: underline;
+}
+
+/* API error */
+.form .error:last-child {
+    text-align: center;
+    background: rgba(220, 53, 69, 0.08);
+    padding: 0.5rem;
+    border-radius: 1rem;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .form {
+        padding: 1.5rem;
+        max-width: 95%;
+        /* border-radius: 1.5rem; */
+    }
+
+    .form h2 {
+        font-size: 1.8rem;
+    }
+
+    .input {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    @keyframes floatCard {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .form {
+        padding: 1.2rem;
+    }
+
+    .form h2 {
+        font-size: 1.6rem;
+    }
+}
+
+
+
+/* Custom SweetAlert2 – Transparent, Glassmorphic, Animated */
+.swal2-popup {
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 2rem !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3) inset !important;
+    animation: swalFadeInUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) !important;
+}
+
+@keyframes swalFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.swal2-title {
+    color: #0b5ed7 !important;
+    font-weight: 800 !important;
+}
+
+.swal2-html-container {
+    color: #1e293b !important;
+}
+
+.swal2-confirm {
+    background: linear-gradient(145deg, #0b5ed7, #0d6efd) !important;
+    border-radius: 2rem !important;
+    padding: 0.6rem 1.8rem !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3) !important;
+    transition: all 0.2s !important;
+}
+
+.swal2-confirm:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px rgba(13, 110, 253, 0.4) !important;
+}
+
+.swal2-icon.swal2-success {
+    border-color: #0d6efd !important;
+    color: #0d6efd !important;
+}

@@ -1,0 +1,340 @@
+/* PostList.css – Professional, Sharp Edges (No Border-Radius), Responsive */
+
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.postlist-container {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #f0f9ff 0%, #e6f0fa 100%);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------- NAVBAR (Sharp edges) ---------- */
+.postlist-navbar {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.navbar-left h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+.navbar-left p {
+  font-size: 0.8rem;
+  color: #475569;
+}
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+.add-post-btn {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.add-post-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+.add-post-btn:active {
+  transform: translateY(1px);
+}
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  border: 1px solid #e2e8f0;
+}
+.profile-trigger:hover {
+  background: #e2e8f0;
+}
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: 1px solid #2563eb;
+}
+.profile-info h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+.profile-info p {
+  font-size: 0.7rem;
+  color: #475569;
+}
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.5rem;
+  background: white;
+  min-width: 160px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  z-index: 50;
+}
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 1rem;
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.dropdown-item.profile {
+  color: #1e293b;
+}
+.dropdown-item.profile:hover {
+  background: #f1f5f9;
+}
+.dropdown-item.logout {
+  color: #dc2626;
+}
+.dropdown-item.logout:hover {
+  background: #fef2f2;
+}
+.relative {
+  position: relative;
+}
+
+/* ---------- CONTENT AREA ---------- */
+.postlist-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ---------- LOADER (No rounding) ---------- */
+.loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0;
+}
+.loader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #bfdbfe;
+  border-top: 3px solid #2563eb;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- ERROR MESSAGE ---------- */
+.error-message {
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  padding: 0.8rem 1rem;
+  color: #991b1b;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* ---------- POST GRID (Sharp cards) ---------- */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.8rem;
+}
+/* PostCard styling – assuming .post-card class inside PostCard component */
+.post-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+.post-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #f1f5f9;
+}
+.post-card-content {
+  padding: 1.2rem;
+  flex: 1;
+}
+.post-card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+.post-card-subtitle {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 0.8rem;
+}
+.post-card-excerpt {
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.post-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.8rem;
+  margin-top: auto;
+}
+.post-author {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.author-avatar {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+}
+.author-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #475569;
+}
+.card-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+.edit-btn, .delete-btn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  padding: 0.2rem 0.4rem;
+}
+.edit-btn {
+  color: #2563eb;
+}
+.edit-btn:hover {
+  color: #1e40af;
+}
+.delete-btn {
+  color: #dc2626;
+}
+.delete-btn:hover {
+  color: #b91c1c;
+}
+
+/* ---------- EMPTY STATE ---------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.empty-icon {
+  width: 140px;
+  opacity: 0.7;
+  margin-bottom: 1.5rem;
+}
+.empty-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+.empty-subtitle {
+  color: #64748b;
+  margin-top: 0.5rem;
+}
+.empty-create-btn {
+  margin-top: 1.5rem;
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.empty-create-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .postlist-navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .navbar-right {
+    justify-content: space-between;
+  }
+  .postlist-content {
+    padding: 1rem;
+  }
+  .post-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .navbar-left h1 {
+    font-size: 1.4rem;
+  }
+}
+@media (max-width: 480px) {
+  .profile-trigger {
+    padding: 0.3rem 0.8rem;
+  }
+  .profile-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .profile-info h3 {
+    font-size: 0.8rem;
+  }
+  .add-post-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}

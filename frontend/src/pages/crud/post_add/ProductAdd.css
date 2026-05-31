@@ -1,0 +1,292 @@
+/* ProductAdd.css – Modern Glassmorphism, Gradient, Responsive */
+
+/* ---------- RESET & GLOBAL ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.product-add-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #eef2ff 0%, #e0e7ff 50%, #f3e8ff 100%);
+    padding: 2rem 1rem;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Floating animated blobs in background */
+.product-add-container::before,
+.product-add-container::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.2), transparent);
+    animation: floatBlob 14s infinite alternate;
+    z-index: 0;
+}
+
+.product-add-container::before {
+    top: -120px;
+    left: -120px;
+}
+
+.product-add-container::after {
+    bottom: -120px;
+    right: -120px;
+    animation-delay: -6s;
+}
+
+@keyframes floatBlob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.2);
+    }
+}
+
+/* ---------- GLASS CARD ---------- */
+.add-post-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 8px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 680px;
+    padding: 2rem 2rem 2.2rem;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    animation: fadeSlideUp 0.5s ease-out;
+    z-index: 1;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.add-post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 50px -15px rgba(79, 70, 229, 0.3);
+}
+
+/* ---------- HEADER ---------- */
+.form-header {
+    text-align: center;
+    margin-bottom: 1.8rem;
+    border-bottom: 2px solid rgba(129, 140, 248, 0.3);
+    padding-bottom: 0.7rem;
+}
+
+.form-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 0.3rem;
+}
+
+.form-header p {
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+/* ---------- FORM FIELDS ---------- */
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1e293b;
+    margin-bottom: 0.4rem;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1.5px solid #e2e8f0;
+    border-radius: 1.2rem;
+    transition: all 0.25s ease;
+    outline: none;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    background: white;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+    transform: scale(1.01);
+}
+
+.form-input:hover:not(:focus),
+.form-textarea:hover:not(:focus) {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: #a5b4fc;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.error-message {
+    display: block;
+    font-size: 0.7rem;
+    color: #f97316;
+    margin-top: 0.3rem;
+    animation: shakeFade 0.2s ease;
+}
+
+@keyframes shakeFade {
+    0% {
+        opacity: 0;
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+.submit-btn {
+    width: 100%;
+    background: linear-gradient(105deg, #4f46e5, #3b82f6);
+    border: none;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.submit-btn:hover::after {
+    opacity: 1;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.4);
+    background: linear-gradient(105deg, #4338ca, #2563eb);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------- LOADER INSIDE BUTTON (optional) ---------- */
+.btn-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-right: 0.5rem;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 768px) {
+    .product-add-container {
+        padding: 1.2rem;
+    }
+
+    .add-post-card {
+        padding: 1.5rem;
+        max-width: 95%;
+    }
+
+    .form-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .form-input,
+    .form-textarea {
+        padding: 0.7rem 0.9rem;
+        font-size: 0.9rem;
+    }
+
+    .submit-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .add-post-card {
+        padding: 1.2rem;
+    }
+
+    .form-header h2 {
+        font-size: 1.4rem;
+    }
+}
